@@ -1,3 +1,3 @@
 ## Infinite Stash:
 
-Makes your inventory 10x10,000 slots
+Makes your inventory bigger on 1-10000 slots
