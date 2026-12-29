@@ -1,0 +1,28 @@
+<Project>
+  <Import Project="Directory.Build.local.props" Condition="Exists('Directory.Build.local.props')" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Authors>Vinarator</Authors>
+    <RepositoryUrl>https://github.com/Vinarat0r/Infinite-Stash</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Source" Value="$(RepositoryUrl)" />
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+  <Target Name="CheckSptRoot" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(SptRoot)' == '' or !Exists('$(SptRoot)\SPT_Runtime\SPTarkov.Server.Core.dll')"
+           Text="Set SptRoot to the SPT game folder containing SPT_Runtime and BepInEx. See README.md." />
+    <Error Condition="'$(AssemblyName)' == 'InfiniteStash.Client' and !Exists('$(SptRoot)\BepInEx\interop\Assembly-CSharp.dll')"
+           Text="Start SPT once to generate the IL2CPP interop assemblies, then close it before building." />
+  </Target>
+</Project>

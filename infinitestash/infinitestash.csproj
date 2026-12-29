@@ -1,27 +1,23 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
-    <ImplicitUsings>disable</ImplicitUsings>
-    <Nullable>disable</Nullable>
+    <Version>1.1.0</Version>
+    <AssemblyName>InfiniteStash.Client</AssemblyName>
+    <Bep>$(SptRoot)\BepInEx</Bep>
   </PropertyGroup>
-
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\..\..\..\..\..\EscapeFromTarkov\BepInEx\core\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\..\..\..\..\EscapeFromTarkov\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="BepInEx">
-      <HintPath>..\..\..\..\..\..\EscapeFromTarkov\BepInEx\core\BepInEx.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>..\..\..\..\..\..\EscapeFromTarkov\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\..\..\..\..\..\EscapeFromTarkov\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
+    <Reference Include="$(Bep)\core\BepInEx.Core.dll" />
+    <Reference Include="$(Bep)\core\BepInEx.Unity.IL2CPP.dll" />
+    <Reference Include="$(Bep)\core\Il2CppInterop.Runtime.dll" />
+    <Reference Include="$(Bep)\core\0Harmony.dll" />
+    <Reference Include="$(Bep)\interop\Assembly-CSharp.dll" />
+    <Reference Include="$(Bep)\interop\Il2Cppmscorlib.dll" />
+    <Reference Include="$(Bep)\plugins\sptushonka\SPTushonka.Reflection.dll" />
+    <Reference Include="$(Bep)\interop\UnityEngine.CoreModule.dll" />
+    <Reference Include="$(Bep)\interop\UnityEngine.UI.dll" />
+    <Reference Include="$(Bep)\interop\UnityEngine.UIModule.dll" />
+    <Reference Include="$(Bep)\interop\Sirenix.Serialization.dll" />
+    <Reference Include="$(Bep)\interop\UnityEngine.IMGUIModule.dll" />
+    <Reference Include="$(Bep)\plugins\sptushonka\SPTushonka.Common.dll" />
+    <Reference Include="$(Bep)\interop\Comfort.dll" />
   </ItemGroup>
-
 </Project>

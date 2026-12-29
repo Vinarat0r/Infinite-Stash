@@ -1,0 +1,51 @@
+Infinite Stash 1.1.0 for SPT 5.0.1
+Vinarator | MIT
+Source code https://github.com/Vinarat0r/Infinite-Stash
+
+Installation
+
+1. Use a local SPT installation with the server and client under the same
+   game folder. Close the game and server. Back up SPT_Runtime/user/profiles.
+2. If upgrading, remove older copies of the Infinite Stash plugin and server
+   DLL. Keep your profiles and configuration.
+3. Open InfiniteStash-1.1.0-SPT-5.0.1.zip. Copy both folders into the directory
+   containing EscapeFromTarkov.exe. Merge the folders when prompted.
+4. Check that these files are present under the game folder.
+
+   BepInEx/plugins/InfiniteStash/InfiniteStash.Client.dll
+   SPT_Runtime/user/mods/InfiniteStash/InfiniteStash.Server.dll
+
+5. Start the SPT server, then the game. Open your character stash and the
+   BepInEx Configuration Manager. Find Vinarator-InfiniteStash.
+
+Settings
+
+Rows sets the total height, up to 10,000 rows. The default is 10,000.
+The minimum is the base height for the stash template plus one row.
+For example, selecting 1 on a 72-row stash gives 73 rows. The total includes
+bonus rows. This setting applies to all profiles on the local server.
+
+Finish moving items, set Rows, then click Apply size with the stash open.
+The server also reads the saved setting at startup. Shrinking can move items
+in any profile. If an item cannot be placed, the mod cancels the resize.
+Back up all profiles before reducing the size.
+
+Smart scroll limits handle travel to the occupied area. The mouse wheel
+can still reach the full stash. Disable Smart scroll to drag to the last row.
+
+Apply size sends the requested height, stash ID, item IDs, positions and
+rotations to your configured SPT server at /infinitestash/resize. The mod
+uses the response to update the grid. It sends no data to external services.
+You can skip the live request by changing Rows and restarting the server
+and game instead.
+
+Removal
+
+1. Move all items into the original stash area on every affected profile.
+   Check the last occupied row with Smart scroll disabled. The minimum
+   setting still adds one row, so empty that extra row before removal.
+2. Close SPT and back up all profiles again.
+3. Remove only BepInEx/plugins/InfiniteStash and
+   SPT_Runtime/user/mods/InfiniteStash.
+4. To reset settings, also remove com.vinarator.infinitestash.cfg and
+   com.vinarator.infinitestash.cfg.rows from BepInEx/config.
