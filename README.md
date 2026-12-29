@@ -1,6 +1,6 @@
 # Infinite Stash 1.1.0
 
-Client and server mod for a local SPT 5.0.1 installation. See [INSTALL.txt](INSTALL.txt) for setup, settings, profile backups and removal.
+Client and server mod for a local SPT 5.0.1 installation.
 
 ## Build from source
 
